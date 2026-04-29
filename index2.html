@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Antonio Tauil</title>
+    <style>
+        /* Variables de CSS para mantener consistencia (Estilo Platzi) */
+        :root {
+            --primary-color: #121f3d; /* Azul oscuro elegante */
+            --secondary-color: #98ca3f; /* Verde Platzi / Acento */
+            --bg-light: #f4f5f6;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+        }
+
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Desplazamiento suave entre secciones */
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        /* Header y Navegación */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Sección Hero (Principal) */
+        .hero {
+            background-color: var(--white);
+            padding: 5rem 5%;
+            text-align: center;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h3 {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            margin-bottom: 2rem;
+        }
+
+        .contact-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .contact-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Botón de descarga de Platzi / Custom */
+        .header-actions {
+            margin-top: 15px;
+        }
+
+        .header-actions a {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+        }
+
+        .header-actions a:hover {
+            background-color: #85b535;
+            transform: translateY(-2px);
+        }
+
+        /* Contenedor genérico para las secciones */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 4rem 5%;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Tarjetas de Experiencia (Estilo Proyecto Final) */
+        .job-card {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .job-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .job-date {
+            color: var(--secondary-color);
+            font-weight: bold;
+            background: #e8f4d9;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .job-card ul {
+            margin-left: 1.5rem;
+            color: var(--text-light);
+        }
+
+        /* Grid para Habilidades y Educación */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            border-bottom: 2px solid var(--bg-light);
+            padding-bottom: 0.5rem;
+        }
+
+        .card ul {
+            list-style-type: none;
+            margin-left: 0;
+        }
+
+        .card li {
+            margin-bottom: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        /* Responsividad para móviles */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 1rem; }
+            nav ul { flex-wrap: wrap; justify-content: center; }
+            .job-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>A. Tauil</h1>
+        <nav>
+            <ul>
+                <li><a href="#perfil">Perfil</a></li>
+                <li><a href="#experiencia">Experiencia</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#educacion">Educación</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <h2>Antonio Tauil</h2>
+            <h3>Analista de Datos & Prompt Engineer</h3>
+            
+            <div class="contact-links">
+                <a href="mailto:antoniotauil2@gmail.com">antoniotauil2@gmail.com</a> | 
+                <span>(58)4140302151</span> <br>
+                <a href="#" target="_blank">Portafolio</a> | 
+                <a href="#" target="_blank">Linkedin</a>
+            </div>
+
+            <div class="header-actions">
+                <a href="/assets/documents/Cv-Tauil.pdf" download aria-label="Descargar CV en PDF">
+                    📄 Descargar CV
+                </a>
+            </div>
+        </section>
+
+        <section id="perfil">
+            <div class="container">
+                <h2>Objetivo Profesional</h2>
+                <p class="about-text">
+                    Analista de Datos con sólida experiencia en la arquitectura de soluciones y metodologías de Prompt Engineering. Mi enfoque se centra en transformar datos complejos en activos estratégicos, optimizando la toma de decisiones y automatizando procesos bajo estricto cumplimiento normativo.
+                </p>
+            </div>
+        </section>
+
+        <section id="experiencia" style="background-color: var(--bg-light);">
+            <div class="container">
+                <h2>Experiencia Profesional</h2>
+
+                <article class="job-card">
+                    <div class="job-header">
+                        <div class="job-title">Especialista en Ventas y Gestión de Datos</div>
+                        <div class="job-date">LOM ACCESSORIES | 2023 - 2024</div>
+                    </div>
+                    <ul>
+                        <li>Impulsé el crecimiento comercial mediante el análisis de mercado y la gestión estratégica de inventarios.</li>
+                        <li>Identificación y prospección de nuevos clientes mediante el uso de herramientas CRM para la gestión de datos y comunicaciones. Elaboración de informes de desempeño trimestrales utilizando Microsoft Office Suite.</li>
+                        <li>Diseño e implementación de estrategias de ventas que contribuyeron directamente al aumento de la rentabilidad de la empresa.</li>
+                    </ul>
+                </article>
+
+                <article class="job-card">
+                    <div class="job-header">
+                        <div class="job-title">Planificador de Eventos y Operaciones</div>
+                        <div class="job-date">SYMPOS | 2023 - 2024</div>
+                    </div>
+                    <ul>
+                        <li>Lideré la orquestación y ejecución técnica de eventos a gran escala, asegurando una experiencia de usuario impecable mediante la optimización de flujos de trabajo.</li>
+                        <li>Gestión integral del ciclo de vida del evento, desde la planificación logística hasta la ejecución final.</li>
+                        <li>Implementación de software de gestión de proyectos para mejorar la eficiencia organizativa y el detalle operativo.</li>
+                        <li>Coordinación de equipos multidisciplinarios para garantizar el cumplimiento de hitos y objetivos de calidad.</li>
+                    </ul>
+                </article>
+
+                <article class="job-card">
+                    <div class="job-header">
+                        <div class="job-title">Atención al Cliente y Resolución de Problemas</div>
+                        <div class="job-date">INVEDIN | 2019 - 2023</div>
+                    </div>
+                    <ul>
+                        <li>Garantizé la satisfacción del cliente mediante la resolución proactiva de incidencias y la construcción de relaciones institucionales sólidas.</li>
+                        <li>Gestión y resolución de consultas complejas, asegurando tiempos de respuesta óptimos y calidad en el servicio.</li>
+                        <li>Colaboración en entornos dinámicos para mejorar la experiencia general del usuario con la organización.</li>
+                        <li>Uso de plataformas de comunicación y videoconferencia para mantener una asistencia fluida y profesional.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section id="habilidades">
+            <div class="container">
+                <h2>Habilidades y Competencias</h2>
+                <div class="grid-container">
+                    
+                    <div class="card">
+                        <h3>Tech & Data</h3>
+                        <ul>
+                            <li><strong>Análisis de Datos y BI:</strong> Power BI, Power Query, DAX avanzado, Modelado de Datos, SQL.</li>
+                            <li><strong>Programación:</strong> Python (Pandas, Matplotlib), Git, Conda, Cookiecutter.</li>
+                            <li><strong>Inteligencia Artificial:</strong> Prompt Engineering, Automatización, Gemini.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Herramientas & Idiomas</h3>
+                        <ul>
+                            <li><strong>Microsoft Excel:</strong> Fórmulas, tablas dinámicas, macros, Power Pivot.</li>
+                            <li><strong>Microsoft Power Point:</strong> Think Cell, formatos y diseños.</li>
+                            <li><strong>Inglés:</strong> Avanzado.</li>
+                            <li><strong>Español:</strong> Nativo.</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="educacion" style="background-color: var(--bg-light);">
+            <div class="container">
+                <h2>Educación Formativa</h2>
+                <div class="grid-container">
+                    <div class="card">
+                        <h3>Universidad Metropolitana</h3>
+                        <p><strong>Ingeniería de Sistemas</strong></p>
+                        <p style="color: var(--text-light); font-size: 0.9rem;">En curso, 2019 - 2026</p>
+                    </div>
+                    <div class="card">
+                        <h3>Instituto Cumbres de Caracas</h3>
+                        <p><strong>Bachillerato</strong></p>
+                        <p style="color: var(--text-light); font-size: 0.9rem;">2007 - 2018</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Antonio Tauil - Portafolio Profesional</p>
+        <p style="font-size: 0.8rem; margin-top: 10px;">Desarrollado con HTML5 y CSS3</p>
+    </footer>
+
+</body>
+</html>

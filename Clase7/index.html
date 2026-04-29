@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form avanzado</title>
+</head>
+<body>
+    
+    <form action="#" method="post">
+    <div>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required placeholder="usuario@gmail.com">
+
+    </div>
+
+
+    <div>
+        <label for="telefono">telefono:</label>
+        <input type="tel" id="telefono" title="Ingresa 9 digitos" placeholder="123456789" pattern="[0-9]{9}">
+    </div>
+   
+    <div> 
+        <label for="password">Contrasena:</label>
+        <input id="password" type="password" name="password" required placeholder="Minimo 8 caracteres" required minlength="8">
+    </div>
+
+    <div>
+        <label for="number">Edad:</label>
+        <input id="number" type="number" name="number" min="18" max="70">
+
+    </div>
+
+
+    <div>
+        <label for="cantidad">Cantidad:</label>
+        <input type="number" name="cantidad" id="cantidad" min="1" max="100" step="5" value="10">
+
+    </div>
+
+    <div>
+
+        <label for="date">Fecha:</label>
+        <input type="date" name="date" id="date" min="2022-01-01" max="2026-12-31">
+
+    </div>
+
+
+    <div>
+        <label for="message">message</label>
+        <input type="text" id="message" name="message" cols="30" rows="30" required>
+    </div>
+
+
+    <fieldset>
+        <legend>Genero:</legend>
+        <input type="radio" name="Genero" id="mujer" value="M">
+        <label for="mujer">mujer</label>
+
+        <input type="radio" name="Genero" id="hombre" value="H">
+        <label for="hombre">hombre</label>
+
+    </fieldset>
+
+    <fieldset>
+        <legend>Intereses</legend>
+        <input type="checkbox" name="Intereses" id="deportes" value="deportes">
+        <label for="deportes">Deportes</label>
+
+        <input type="checkbox" name="Intereses" id="alimentos" value="alimentos">
+        <label for="alimentos">Alimentos</label>
+
+
+        <input type="checkbox" name="Intereses" id="diario" value="diario">
+        <label for="diario">Diario</label>
+
+
+
+
+    </fieldset>
+
+
+    <div>
+        <label for="pais">Pais:</label>
+        <select name="pais" id="pais">
+            <option value="Venezuela">Venezuela</option>
+            <option value="Colombia">Colombia</option>
+            <option value="Brasil">Brasil</option>
+            <option value="Argentina">Argentina</option>
+
+        </select>
+    </div>
+
+
+
+    <div>
+        <label for="color">Color</label>
+        <input type="color" name="color" id="color">   
+    </div>
+
+
+    <button type="submit">Enviar Mamonson</button>
+
+    </form>
+</body>
+</html>

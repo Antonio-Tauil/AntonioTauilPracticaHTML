@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imagenes responsivas</title>
+</head>
+<body>
+
+    <img src="IMG copy/arregladacard.png" alt="Foto tipo carta"
+    
+    srcset="IMG copy/arregladacard.png   400w, 
+    IMG copy/arregladacard.png        800w,"
+    sizes="(max-width:600px) 100vw, 50vw">
+
+    <picture>
+
+        <source media="(min-width:768px)" srcset="IMG copy/fotoarreglada.png">
+        <img src="IMG copy/fotoarreglada.png" alt="Foto arreglada ">
+    </picture>
+
+    <img src="IMG copy/html-button-as-links_graphic_1arreglada.png" alt="Prueba de otra imagen" 
+    srcset="IMG copy/html.png, IMG copy/html-button-as-links_graphic_1arreglada.png 600w"
+    sizes="(max-width:600px ), 100vw, 600px"
+    loading="lazy"
+    decoding="async"
+    width="600"
+    height="400"
+    
+    >
+
+    
+</body>
+</html>
